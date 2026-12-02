@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naman Jain</title>
+<meta name="description" content="Naman Jain works on manufacturing digital transformation at Indi4 and wrote DMAF-MFG v0.1, an evidence-aware framework for manufacturing digital maturity and event integrity.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Naman Jain">
+<meta property="og:description" content="Manufacturing digital transformation, digital-maturity research and field work across steel, automotive, compressors and defence quality.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230F2747'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-weight='700' font-size='19' fill='%23fff'%3ENJ%3C/text%3E%3Crect x='38' y='38' width='10' height='10' fill='%23F2611D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   calm and exact: an engineer's drawing set for an admissions panel, not a sales page
+   IDEA    a sheet from a factory drawing office: frame with zone numbers, numbered figures, a title block, hold clouds for details still to come
+   PICTURE Fig. 1, one shift on a four-station line; each station drawn twice, as it happened and as the chosen way of recording kept it
+   COLOUR  white paper, navy ink #0F2747, teal #0B7A75 for running, safety orange #F2611D for stops, misses and holds
+   TYPE    Plus Jakarta Sans throughout: 800 for the name, 700 for titles, 400 to 600 for text, tabular figures in data
+   LAYOUT  laptop: figure across the sheet, notes bottom left, title block bottom right; phone: title block, figure, then controls */
+:root{color-scheme:light;--paper:#fff;--ink:#0F2747;--ink2:#4B5E79;--rule:#D5DDE8;--grid:#EBF0F6;--teal:#0B7A75;--teal2:#CDE8E5;--orange:#F2611D;--orange-ink:#B23F0B;--orange2:#FEEBE0;--sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
+svg{max-width:100%}
+a{color:var(--ink);text-decoration-color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--orange-ink);text-decoration-color:var(--orange)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;letter-spacing:-.022em;font-weight:700;max-width:24ch}
+h3{font-size:17px;line-height:1.35;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+ul,ol{margin:0;padding:0;list-style:none}
+.small{font-size:14px;line-height:1.5;color:var(--ink2)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:60;background:#fff;padding:10px 14px;border:1.5px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec{padding:clamp(56px,8vw,104px) max(4vw,16px);border-top:1px solid var(--rule)}
+.sec>.wrap>h2{margin-bottom:28px}
+.lede{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;white-space:nowrap;font:700 15px/1 var(--sans);color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.btn:hover{border-color:var(--orange-ink);color:var(--orange-ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--orange-ink);border-color:var(--orange-ink);color:#fff}
+.hold{display:inline-block;padding:5px 10px;border:1.5px dashed var(--orange);background:var(--orange2);color:var(--orange-ink);font-size:14px;font-weight:600;line-height:1.45}
+.hold b{font-weight:800;margin-right:6px}
+.cap{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:0 0 12px}
+.cap b{font-weight:800;white-space:nowrap}
+.cap span{font-weight:600}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:1240px;margin:0 auto;padding:6px 0;display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap}
+.topw{padding:0 max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:17px;text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.nav a:hover{color:var(--ink);background:var(--grid)}
+/* hero sheet */
+.hero{padding:clamp(12px,1.6vw,20px) max(4vw,16px) clamp(40px,6vw,72px)}
+.sheet{max-width:1240px;margin:0 auto;border:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"zn zn" "fig fig" "notes tb" "led led"}
+.zones{grid-area:zn;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:1px solid var(--ink);font-size:13px;line-height:22px;color:var(--ink2)}
+.zones span{text-align:center;border-left:1px solid var(--rule)}
+.zones span:first-child{border-left:0}
+.f1{grid-area:fig;margin:0;padding:16px 22px 12px;border-bottom:1px solid var(--ink)}
+.fig{position:relative;height:234px;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:var(--sans);font-size:13px;fill:var(--ink2)}
+.fig .op{font-size:14px;font-weight:700;fill:var(--ink)}
+.fig .gl{stroke:var(--grid);stroke-width:1}
+.fig .run{fill:var(--teal)}
+.fig .stop{fill:var(--orange)}
+.fig .miss{fill:#fff;stroke:var(--orange);stroke-width:1.5;stroke-dasharray:3 2}
+.fig .ico{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fig .route{stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:2 3}
+.fig .arw{fill:var(--ink2)}
+.recg{transition:opacity .35s ease}
+.recg.fade{opacity:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{display:inline-block;width:18px;height:10px}
+.lg-run{background:var(--teal)}
+.lg-stop{background:var(--orange)}
+.lg-miss{border:1.5px dashed var(--orange)}
+.lg-gap{background:repeating-linear-gradient(45deg,#fff 0 2px,var(--ink) 2px 3.4px)}
+.lg-brk{background:repeating-linear-gradient(45deg,#fff 0 2px,#AEBBCC 2px 3.6px)}
+.f1 .small{margin:6px 0 0;max-width:none}
+.tip{position:absolute;z-index:5;left:0;top:0;pointer-events:none;background:#fff;border:1.5px solid var(--ink);padding:8px 11px;font-size:13px;line-height:1.5;width:max-content;max-width:min(270px,80vw);box-shadow:4px 4px 0 var(--grid);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:14px}
+.tip .miss{color:var(--orange-ink);font-weight:700}
+.notes{grid-area:notes;padding:18px 22px 20px;border-right:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,14.5rem) minmax(0,1fr);gap:16px 30px;align-content:start}
+.modes{border:0;margin:0;padding:0;min-inline-size:0}
+.modes legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.mode{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:1px solid var(--rule);margin-top:-1px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.25;position:relative;background:#fff}
+.mode input{position:absolute;opacity:0;width:1px;height:1px}
+.mode svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mode:hover{border-color:var(--ink);z-index:1}
+.mode.on{background:var(--ink);border-color:var(--ink);color:#fff;z-index:2}
+.mode:focus-within{outline:3px solid var(--orange);outline-offset:2px;z-index:3}
+.mode .sm{display:none}
+.ledbtn{margin-top:14px;width:100%;font-size:14px}
+.read{display:grid;gap:12px;align-content:start}
+.gap{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.gap b{font-size:40px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--orange-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gap.ok b{color:var(--teal)}
+.av{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;font-size:14px;color:var(--ink2)}
+.av .bar{height:14px;background:var(--grid);position:relative}
+.av .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .45s ease}
+.av .bar.rec i{background:var(--ink)}
+.av b{font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.mets div{border-top:1px solid var(--rule);padding-top:6px;font-size:14px;line-height:1.35;color:var(--ink2)}
+.mets b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.find{grid-column:1/-1;margin:0;padding-top:12px;border-top:1px solid var(--rule);font-weight:600;line-height:1.5;max-width:none}
+.tb{grid-area:tb;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}
+.tb .nm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px 20px 12px;border-bottom:1px solid var(--ink)}
+.tb h1{font-size:clamp(40px,4.4vw,56px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.tb .role{margin:10px 0 0;font-size:15px;font-weight:500;line-height:1.45;color:var(--ink2)}
+.tb .mk{width:48px;height:48px;flex:none;align-self:flex-start}
+.tb dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tb .f{padding:8px 14px 9px 20px;border-bottom:1px solid var(--rule)}
+.tb .f:first-child{border-right:1px solid var(--rule)}
+.tb dt{font-size:13px;color:var(--ink2)}
+.tb dd{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px 16px}
+.ledger{grid-area:led;border-top:1px solid var(--ink);padding:16px 22px 20px}
+.ledger[hidden]{display:none}
+.ledger .scroll{max-height:26rem;overflow:auto;border:1px solid var(--rule)}
+.lt{width:100%;border-collapse:collapse;font-size:14px}
+.lt th,.lt td{padding:7px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.lt thead th{position:sticky;top:0;background:#fff;font-weight:700;border-bottom:1.5px solid var(--ink)}
+.lt td{font-variant-numeric:tabular-nums}
+.lt .bad{color:var(--orange-ink);font-weight:700}
+.lt .good{color:var(--teal);font-weight:700}
+/* about */
+.st{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:start}
+.st h2{margin:0}
+/* research */
+.rs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 64px;align-items:start}
+.outs{border-top:1.5px solid var(--ink);margin-bottom:18px}
+.outs li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.outs b{display:block}
+.outs span{font-size:14px;color:var(--ink2)}
+.outs .yr{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sub{margin-bottom:10px}
+.f2{margin:48px 0 0}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--ink)}
+.step{position:relative;padding:18px 20px 20px;border-left:1px solid var(--rule)}
+.step:first-child{border-left:0}
+.step:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-7px;top:34px;width:12px;height:12px;background:#fff;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);transform:rotate(45deg)}
+.step .ic{width:36px;height:36px;margin-bottom:12px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.step .ic .lamp{fill:var(--orange);stroke:var(--orange)}
+.step p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.ints{margin-top:48px}
+.ints h3{padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.ints ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.ints li{padding:9px 0 9px 20px;border-bottom:1px solid var(--rule);position:relative}
+.ints li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;background:var(--teal)}
+/* field work */
+.fw-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 64px;align-items:end;margin-bottom:28px}
+.fw-head h2{margin:0}
+.fw-head p{margin:0}
+.scroll{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:14px}
+.mx th,.mx td{padding:11px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.mx thead th{font-weight:600;color:var(--ink2);vertical-align:bottom;border-bottom:1.5px solid var(--ink);line-height:1.3}
+.mx thead th:not(:first-child),.mx td{text-align:center;width:14%}
+.mx tbody th{font-weight:700}
+.mx tbody th span{display:block;font-weight:400;color:var(--ink2)}
+.mx .d{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink);vertical-align:middle}
+.mx .sh{display:none}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:56px}
+.entry{padding:26px 0 30px;border-top:1.5px solid var(--ink)}
+.entry.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px}
+.entry h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.meta{margin:10px 0 14px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:14px}
+.meta dt{color:var(--ink2)}
+.meta dd{margin:0;font-weight:600}
+.meta .won{color:var(--teal)}
+.entry p{margin:0}
+.arts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.arts li{position:relative;padding:5px 11px 5px 29px;border:1px solid var(--rule);font-size:14px;font-weight:600;line-height:1.4}
+.arts li::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:12px;margin-top:-6px;border:1.5px solid var(--teal);border-top-right-radius:4px}
+/* products */
+.pr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}
+.f4{position:sticky;top:96px;margin:0;border:1.5px solid var(--ink);padding:18px 20px 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,9px);gap:3px;margin:14px 0 14px}
+.kpis i{width:9px;height:9px;background:var(--teal2)}
+.kpis i.p{background:var(--ink)}
+.kl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2)}
+.kl span{display:inline-flex;align-items:center;gap:7px}
+.kl i{width:10px;height:10px;display:inline-block}
+.items>li{padding:22px 0 24px;border-top:1px solid var(--rule)}
+.items>li:first-child{border-top:1.5px solid var(--ink)}
+.items h3{font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.items p{margin:0}
+/* education */
+.tl{border-top:1.5px solid var(--ink);margin-top:8px}
+.tl>li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:4px 40px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.tl .when{font-weight:800;font-size:17px;line-height:1.35}
+.tl .when small{display:block;font-weight:500;font-size:14px;color:var(--ink2)}
+.tl h3{font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.tl p{margin:0}
+.tl .hold{margin-top:6px}
+.after{margin-top:28px}
+/* toolkit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.kit h3{padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.kit li{padding:8px 0;border-bottom:1px solid var(--rule);line-height:1.45}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 64px;align-items:start}
+.ct h2{margin-bottom:20px}
+.ctab{margin:0;border:1.5px solid var(--ink);display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.ctab dt,.ctab dd{margin:0;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.ctab dt{font-size:14px;color:var(--ink2);border-right:1px solid var(--rule)}
+.ctab dd{font-weight:600;overflow-wrap:anywhere}
+.ctab dt:last-of-type,.ctab dd:last-of-type{border-bottom:0}
+/* footer title block */
+.foot{padding:0 max(4vw,16px) 36px}
+.tbk{max-width:1240px;margin:0 auto;border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tbk div{padding:10px 16px 12px;border-left:1px solid var(--rule)}
+.tbk div:first-child{border-left:0}
+.tbk span{display:block;font-size:13px;color:var(--ink2)}
+.tbk b,.tbk a{font-size:15px;font-weight:700}
+@media(max-width:1060px){
+.kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:899px){
+.top{position:static}
+.nav{margin-left:-11px;width:calc(100% + 22px)}
+.sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"zn" "tb" "fig" "notes" "led"}
+.tb{border-bottom:1px solid var(--ink)}
+.notes{border-right:0}
+.st,.rs,.fw-head,.pr,.ct,.entry.wide{grid-template-columns:minmax(0,1fr)}
+.ints ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entries{grid-template-columns:minmax(0,1fr)}
+.f4{position:static}
+.chain{grid-template-columns:minmax(0,1fr)}
+.step{border-left:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;padding:16px 18px}
+.step:first-child{border-top:0}
+.step .ic{grid-row:span 2;margin:0}
+.step:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-7px;transform:rotate(135deg)}
+}
+@media(max-width:700px){
+.notes{grid-template-columns:minmax(0,1fr)}
+.modes .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode{margin-top:0;margin-left:-1px;flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:8px 4px;font-size:14px}
+.mode .lg{display:none}
+.mode .sm{display:inline}
+.ledbtn{margin-top:10px}
+.tbk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tbk div:nth-child(3){border-left:0}
+.tbk div:nth-child(n+3){border-top:1px solid var(--rule)}
+.ints ul{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.zones{display:none}
+.f1{padding:14px 12px 12px}
+.fig{height:196px}
+.notes{padding:14px 12px 16px}
+.ledger{padding:14px 12px 16px}
+.tb .nm{padding:14px 14px 12px}
+.tb .f{padding:6px 10px 7px 14px}
+.btns{padding:12px 14px 14px}
+.btns .btn{flex:1 1 auto;padding:0 14px}
+.kit{grid-template-columns:minmax(0,1fr)}
+.tl>li{grid-template-columns:minmax(0,1fr)}
+.mx .lg{display:none}
+.mx .sh{display:inline}
+.mx th,.mx td{padding:9px 6px}
+.mx thead th:not(:first-child),.mx td{width:12%}
+.ctab{grid-template-columns:minmax(0,1fr)}
+.ctab dt{border-right:0;border-bottom:0;padding-bottom:0}
+.lt thead{display:none}
+.lt tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}
+.lt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 12px;text-align:right}
+.lt td::before{content:attr(data-l);color:var(--ink2);text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+.top,.notes .modes,.ledbtn,.ledger,.tip,.btns,.skip,.legend{display:none!important}
+body{font-size:11pt}
+.hero,.sec{padding:14pt 0}
+.sec{break-inside:auto;border-top:1px solid #999}
+.entry,.items>li,.tl>li,.step{break-inside:avoid}
+.f4{position:static}
+a{text-decoration:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Naman Jain","email":"mailto:namanjain0731@gmail.com","worksFor":{"@type":"Organization","name":"Indifour Consult Pvt Ltd (Indi4)"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Delhi Institute of Tool Engineering"},"sameAs":["https://www.linkedin.com/in/naman-jain-22aa45214"],"knowsAbout":["Smart manufacturing","Industry 4.0","Digital maturity assessment","Manufacturing execution systems","Event data integrity","Operational excellence"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="topw"><div class="in">
+  <a class="brand" href="#top" aria-label="Naman Jain, back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0F2747"/><text x="24" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19" fill="#fff">NJ</text><rect x="38" y="38" width="10" height="10" fill="#F2611D"/></svg>
+    <span>Naman Jain</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#work">Field work</a>
+    <a href="#products">Products</a>
+    <a href="#education">Education</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></div></header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="sheet">
+    <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+
+    <figure class="f1">
+      <figcaption class="cap" id="f1cap"><b>Fig. 1</b><span>One shift on a four-station line: what happened on the floor, and what the record kept</span></figcaption>
+      <div class="fig" id="shift" role="img" aria-labelledby="f1cap" aria-describedby="r-find">
+        <svg aria-hidden="true"></svg>
+        <div class="tip" id="tip" aria-hidden="true"></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span>Each station: floor above, record below</span>
+        <span><i class="lg-run"></i>Running</span>
+        <span><i class="lg-stop"></i>Stopped</span>
+        <span><i class="lg-miss"></i>Stop the record missed</span>
+        <span><i class="lg-gap"></i>No signal</span>
+        <span><i class="lg-brk"></i>Planned break</span>
+      </div>
+      <p class="small">Illustrative data from a seeded simulation, not from a client plant. Availability is run time over planned time, averaged across the four stations.</p>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <fieldset class="modes">
+          <legend>How was the shift recorded?</legend>
+          <div class="opts">
+            <label class="mode on"><input type="radio" name="mode" value="paper" checked>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 2.8h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>
+              <span class="lg">Paper log sheet</span><span class="sm">Paper</span></label>
+            <label class="mode"><input type="radio" name="mode" value="tablet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 7h6M9 10.5h6M9 14h3M11 18.5h2"/></svg>
+              <span class="lg">Operator tablet</span><span class="sm">Tablet</span></label>
+            <label class="mode"><input type="radio" name="mode" value="signal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="12" height="9" rx="1"/><path d="M6 14.5h6M6 17h3M15 7a4 4 0 0 1 4 4M15 3a8 8 0 0 1 8 8"/></svg>
+              <span class="lg">Machine signals</span><span class="sm">Signals</span></label>
+          </div>
+        </fieldset>
+        <button class="btn ledbtn" id="ledbtn" type="button" aria-expanded="false" aria-controls="ledger">Show the event ledger</button>
+      </div>
+      <div class="read">
+        <div class="gap" id="r-gapbox"><span class="small">Availability overstated by</span><b id="r-gap">12.3 pts</b></div>
+        <div class="av">
+          <span>On record</span><div class="bar rec"><i id="b-rec" style="width:94.2%"></i></div><b id="r-rec">94.2%</b>
+          <span>Actual</span><div class="bar"><i id="b-act" style="width:81.9%"></i></div><b id="r-act">81.9%</b>
+        </div>
+        <div class="mets">
+          <div><b id="r-stops">3 of 45</b>stops on record</div>
+          <div><b id="r-cap">30%</b>of stop time captured</div>
+          <div><b id="r-lag">5 h 11 min</b>typical entry delay</div>
+        </div>
+      </div>
+      <p class="find" id="r-find" aria-live="polite">The log sheet puts availability at 94.2%; the stations managed 81.9%. Only 3 of 45 stops reached the sheet, written up hours later, and a 42-minute breakdown never did.</p>
+    </div>
+
+    <div class="tb">
+      <div class="nm">
+        <div>
+          <h1>Naman Jain</h1>
+          <p class="role">Digital transformation for manufacturers, moving into research on digital maturity.</p>
+        </div>
+        <svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0F2747"/><text x="24" y="31" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19" fill="#fff">NJ</text><rect x="38" y="38" width="10" height="10" fill="#F2611D"/></svg>
+      </div>
+      <dl>
+        <div class="f"><dt>Works at</dt><dd>Indi4, India</dd></div>
+        <div class="f"><dt>Research</dt><dd>DMAF-MFG v0.1</dd></div>
+      </dl>
+      <div class="btns"><a class="btn pri" href="#research">Read the research</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+
+    <div class="ledger" id="ledger" hidden>
+      <p class="cap"><b>Event ledger</b><span id="led-cap">Every stop in the shift, and what the paper log sheet kept</span></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Event ledger table"><table class="lt">
+        <thead><tr><th scope="col">Station</th><th scope="col">Actual stop</th><th scope="col">Length</th><th scope="col">On record</th><th scope="col">Check</th></tr></thead>
+        <tbody id="led-body"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about"><div class="wrap st">
+  <h2>What plant visits taught me about factory data</h2>
+  <div>
+    <p>I work at Indi4 (Indifour Consult Pvt Ltd) on digital transformation and operational excellence for manufacturers. The role covers customer management, business analysis, presales, solution engineering and proposal management, so one engagement can take me from a plant walk to a solution architecture to a priced proposal.</p>
+    <p>On those walks I have seen machines that are 30 to 40 years old with no PLCs, ERP systems that plants find hard to rely on, and production records that still begin on paper. Any of these plants could be handed a digital-maturity score. The score means little unless the plant's own event data can back it up.</p>
+    <p>DMAF-MFG v0.1 is my attempt to deal with that: a framework that assesses digital maturity together with the integrity of the event data behind it, written up with a case study and a research paper. I now want to develop it properly through a Master's in smart manufacturing and Industry 4.0, in a research group working on MES, industrial data or maturity models.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="research"><div class="wrap">
+  <h2>DMAF-MFG v0.1: digital maturity, checked against the event data</h2>
+  <div class="rs">
+    <div>
+      <p>DMAF-MFG is an evidence-aware framework for assessing a manufacturing plant's digital maturity and the integrity of its event data. Version 0.1 comes with a case study and a research paper.</p>
+      <p>Its starting point is that a maturity level should be something a plant can show, not only something it reports. If stops, counts and quality results are captured late, rounded or not at all, a high score rests on weak evidence. So the framework looks at how events are captured and checked before it trusts the score built on them.</p>
+    </div>
+    <div>
+      <h3 class="sub">What exists</h3>
+      <ul class="outs">
+        <li><div><b>Framework</b><span>DMAF-MFG v0.1, for maturity and event-integrity assessment of manufacturing plants</span></div><span class="yr">2026</span></li>
+        <li><div><b>Case study</b><span>The framework applied to a manufacturing case</span></div><span class="yr">2026</span></li>
+        <li><div><b>Research paper</b><span>Framework and case study, written up; available on request</span></div><span class="yr">2026</span></li>
+      </ul>
+      <a class="btn" href="#contact">Ask for the paper</a>
+    </div>
+  </div>
+
+  <figure class="f2">
+    <figcaption class="cap"><b>Fig. 2</b><span>The evidence chain behind a maturity score: a weak early link caps everything after it</span></figcaption>
+    <ol class="chain">
+      <li class="step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="12" rx="1"/><path d="M6 12h7M6 15.5h4M19.5 9.5V20"/><circle class="lamp" cx="19.5" cy="6" r="2.4"/></svg>
+        <h3>Event</h3><p>A machine stops at 10:42.</p></li>
+      <li class="step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 7h6M9 10.5h6M9 14h3M11 18.5h2"/></svg>
+        <h3>Capture</h3><p>Paper, a tablet or a machine signal records it.</p></li>
+      <li class="step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.6 1.6L8 4.8M3.5 12l1.6 1.6L8 10.8M3.5 18l1.6 1.6L8 16.8"/></svg>
+        <h3>Integrity check</h3><p>Is the record complete, on time and consistent with the others?</p></li>
+      <li class="step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M8.5 13.5l2 2 4-4"/></svg>
+        <h3>Evidence</h3><p>Records that pass the checks can support a claim.</p></li>
+      <li class="step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4.5-5.5M3 20.5h18"/><circle cx="12" cy="17" r="1.3"/></svg>
+        <h3>Maturity score</h3><p>Each level the plant claims points to its evidence.</p></li>
+    </ol>
+  </figure>
+
+  <div class="ints">
+    <h3>Research interests</h3>
+    <ul>
+      <li>Digital-maturity assessment for manufacturing</li>
+      <li>Integrity of shop-floor event data in MES and IIoT</li>
+      <li>Digitising brownfield plants with legacy machines</li>
+      <li>Quality 4.0: SPC, APQP/PPAP, non-conformance and CAPA</li>
+      <li>Machine health and predictive maintenance</li>
+      <li>Applied AI on industrial quality, service and sales data</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <div class="fw-head">
+    <h2>Field work in steel, automotive, compressors and defence quality</h2>
+    <p class="lede">Client names are left out. Each entry covers the setting, what I did and what it produced.</p>
+  </div>
+
+  <figure style="margin:0">
+    <figcaption class="cap"><b>Fig. 3</b><span>Where each engagement sits in a plant's systems, from sensing on the line to analytics</span></figcaption>
+    <div class="scroll"><table class="mx">
+      <thead><tr>
+        <th scope="col">Engagement</th>
+        <th scope="col"><span class="lg">Sensing and capture</span><span class="sh">Capture</span></th>
+        <th scope="col"><span class="lg">Execution (MES, MOM)</span><span class="sh">MES</span></th>
+        <th scope="col"><span class="lg">Enterprise (ERP)</span><span class="sh">ERP</span></th>
+        <th scope="col"><span class="lg">Analytics and AI</span><span class="sh">AI</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#w-steel">Roadmap and five pilots</a><span>Steel and seamless tubes</span></th><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td></td></tr>
+        <tr><th scope="row"><a href="#w-engine">Engine dispatch readiness</a><span>Automotive engines</span></th><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td></td></tr>
+        <tr><th scope="row"><a href="#w-car">SPC, Andon, APQP/PPAP</a><span>Passenger-vehicle assembly</span></th><td></td><td><i class="d" role="img" aria-label="Yes"></i></td><td></td><td><i class="d" role="img" aria-label="Yes"></i></td></tr>
+        <tr><th scope="row"><a href="#w-gas">Planning and execution</a><span>Process-gas systems</span></th><td></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td></td></tr>
+        <tr><th scope="row"><a href="#w-bins">Smart two-bin replenishment</a><span>Industrial compressors</span></th><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td></td><td></td></tr>
+        <tr><th scope="row"><a href="#w-qa">Lean QA 4.0</a><span>Defence quality assurance</span></th><td></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td></tr>
+        <tr><th scope="row"><a href="#w-ai">AI for sales, service, leadership</a><span>Industrial compressors</span></th><td><i class="d" role="img" aria-label="Yes"></i></td><td></td><td><i class="d" role="img" aria-label="Yes"></i></td><td><i class="d" role="img" aria-label="Yes"></i></td></tr>
+      </tbody>
+    </table></div>
+  </figure>
+
+  <div class="entries">
+    <article class="entry wide" id="w-steel">
+      <div>
+        <h3>A digitalisation roadmap and five pilot proposals for three plants</h3>
+        <dl class="meta"><dt>Setting</dt><dd>Steel and seamless tubes, three plants</dd><dt>Status</dt><dd>Proposals delivered; technical scoping with plant teams, Nov 2026</dd></dl>
+      </div>
+      <div>
+        <p>Visited a steel plant and two seamless-tube plants to map their process flows and test the feasibility of the client's project list. Grouped the projects into digitalisation, smart inspection, and automation and intelligence, staged them from operator data entry to machine connectivity to automation, and set them on a 15 to 18 month roadmap. Then wrote techno-commercial proposals for five pilots: MES for the melt shop, caster and rolling mill; digital maintenance management; production planning with route-wise WIP tracking; rolling-mill parameter logging; and vision-based tube counting.</p>
+        <ul class="arts"><li>Plant assessment and roadmap deck</li><li>Five techno-commercial proposals</li><li>Technical scoping documents</li></ul>
+      </div>
+    </article>
+
+    <article class="entry" id="w-engine">
+      <h3>Engine visibility and dispatch readiness</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Automotive engine plant</dd></dl>
+      <p>Designed a digital visibility and dispatch-readiness solution for finished engines, integrated with SAP S/4HANA. Across iterations I removed the dependence on the plant's MES and on RFID or BLE tags in favour of handheld barcode scanning, so the plant could adopt it without new infrastructure.</p>
+      <ul class="arts"><li>Solution design</li><li>Seven-slide client deck</li></ul>
+    </article>
+
+    <article class="entry" id="w-car">
+      <h3>SPC, Andon maintenance and APQP/PPAP documentation</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Passenger-vehicle assembly line</dd><dt>Status</dt><dd>Initiation, Oct to Nov 2026</dd></dl>
+      <p>After the line's operations and quality heads visited our facility, they asked for three projects: statistical process control with automatic charts and a chatbot, an Andon-based maintenance workflow, and digital APQP/PPAP documentation. I'm preparing the initiation plan for top management, covering their pain points, our method, architecture, timelines and benefits, plus a separate session on MOST motion study and TRIZ.</p>
+      <ul class="arts"><li>Initiation deck</li></ul>
+    </article>
+
+    <article class="entry" id="w-gas">
+      <h3>Digital planning and execution platform</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Make-to-order process-gas systems</dd><dt>Status</dt><dd class="won">Purchase order received; kickoff in preparation</dd></dl>
+      <p>Designed a two-phase planning and execution management platform integrated with Oracle ERP, with process flowcharts, architecture decks that add a dedicated planning layer, and the techno-commercial proposal.</p>
+      <ul class="arts"><li>Process flowcharts (draw.io)</li><li>Architecture deck</li><li>Techno-commercial proposal</li></ul>
+    </article>
+
+    <article class="entry" id="w-bins">
+      <h3>Smart two-bin replenishment and accessories tracking</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Industrial compressor manufacturer</dd></dl>
+      <p>Proposed a two-bin inventory replenishment system, then reworked it from QR-scan triggers to load-cell weight sensing across 230 bins to meet the client's requirements document, with separate hardware costing for sensors and IoT gateways. A second proposal covered accessories tracking, packaging verification and procurement planning through barcodes and BOM explosion.</p>
+      <ul class="arts"><li>Proposal, revision 02</li><li>Accessories tracking proposal</li></ul>
+    </article>
+
+    <article class="entry" id="w-qa">
+      <h3>Lean QA 4.0, an integrated digital quality management system</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Defence quality assurance, with C4i4 Lab</dd></dl>
+      <p>Prepared the client presentation for a modular quality management system: the end-to-end process flow, outcomes and benefits, data security, and an AI/ML layer built on LangChain, LangGraph, custom automation agents and DeepEval, with monitoring and observability.</p>
+      <ul class="arts"><li>Six-slide solution presentation</li></ul>
+    </article>
+
+    <article class="entry" id="w-ai">
+      <h3>AI concepts for industrial sales, service and leadership</h3>
+      <dl class="meta"><dt>Setting</dt><dd>Industrial compressor manufacturer</dd></dl>
+      <p>Three solution concepts. A GenAI platform for enquiry-to-quotation, tendering and lead conversion, where quoting takes about 60 days today. Service and aftermarket analytics on the remote-monitoring IoT data that ships with installed compressors. And a read-only executive control tower across plants and business units, deployable on LLM APIs or on-premise open-source models.</p>
+      <ul class="arts"><li>Eight-slide platform deck</li><li>Service and aftermarket deck</li><li>Seven-slide control tower deck</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="products"><div class="wrap">
+  <h2>Product work on Indi4's manufacturing operations suite</h2>
+  <div class="pr">
+    <figure class="f4">
+      <figcaption class="cap"><b>Fig. 4</b><span>The KPI library, one square per KPI</span></figcaption>
+      <div class="kpis" id="kpis" role="img" aria-label="647 squares: 199 parent KPIs and 448 sub-KPIs"></div>
+      <div class="kl"><span><i style="background:var(--ink)"></i>199 parent KPIs</span><span><i style="background:var(--teal2)"></i>448 sub-KPIs</span></div>
+    </figure>
+    <div>
+      <p class="lede">Alongside client work I help build Indi4's own software: the KPI model behind it, the design of new modules and how the suite is packaged for different customers.</p>
+      <ul class="items">
+        <li><h3>Operational Excellence KPI platform</h3><p>Built the KPI library the platform runs on: 199 parent KPIs and 647 in all, organised by SQDCM (safety, quality, delivery, cost, morale), prioritised P1 to P3, decomposed into sub-KPIs with formula notation, with a data-input template for each parent KPI. A live dashboard application is in development, and I prepared the platform's brochures for a smart manufacturing and Industry 4.0 expo.</p></li>
+        <li><h3>Non-conformance management platform</h3><p>Designed it end to end in a 24-page design document and a 203-story backlog across 20 microservice modules, covering root-cause analysis, CAPA, workflows and dashboards.</p></li>
+        <li><h3>Portfolio and tiers for ten modules</h3><p>Grouped ten products into six groups on a shared foundation of master data and inventory, split their features across tiers from a free four-week pilot to an enterprise tier with the full AI layer, and built the pricing calculator and the reasoning behind it.</p></li>
+        <li><h3>Go-to-market readiness</h3><p>Condensing a 367-checkpoint launch-readiness matrix into the 80 to 90 checks a small startup team can actually run.</p></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="education"><div class="wrap">
+  <h2>Work and education</h2>
+  <ol class="tl">
+    <li><div class="when">Work<small>Indi4</small></div>
+      <div><h3>Indifour Consult Pvt Ltd</h3><p>Customer management, business analysis, presales, solution engineering and proposal management for manufacturing clients, working alongside C4i4 Lab.</p></div></li>
+    <li><div class="when">Degree<small>CGPA 8.3</small></div>
+      <div><h3>Bachelor's degree in Mechatronics</h3><p>Delhi Institute of Tool Engineering</p></div></li>
+  </ol>
+  <p class="after lede">Outside work I play the guitar, read, follow the stock market and train at the gym six mornings a week.</p>
+</div></section>
+
+<section class="sec" id="toolkit"><div class="wrap">
+  <h2>Methods and tools I work with</h2>
+  <div class="kit">
+    <div><h3>Shop-floor systems</h3><ul>
+      <li>MES and MOM</li><li>OEE and plan versus actual</li><li>Statistical process control</li><li>Andon and CMMS</li><li>Planning and scheduling</li><li>WIP tracking and traceability</li><li>APQP/PPAP documentation</li><li>Non-conformance and CAPA</li></ul></div>
+    <div><h3>Integration and capture</h3><ul>
+      <li>SAP S/4HANA</li><li>Oracle ERP</li><li>Barcode and QR scanning</li><li>Load-cell sensing</li><li>IoT gateways</li><li>Vision-based inspection</li><li>Remote-monitoring IoT data</li><li>Tally and Excel data sources</li></ul></div>
+    <div><h3>AI and software</h3><ul>
+      <li>LLM solution design</li><li>LangChain and LangGraph</li><li>Agents and DeepEval</li><li>Python with openpyxl</li><li>Node.js with pptxgenjs</li><li>Office Open XML</li><li>draw.io</li><li>Lovable</li></ul></div>
+    <div><h3>Consulting craft</h3><ul>
+      <li>Plant assessment</li><li>Process-flow mapping</li><li>Solution architecture</li><li>Techno-commercial proposals</li><li>SQDCM KPI design</li><li>Product backlogs</li><li>Pricing and tiering</li><li>Executive presentations</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap ct">
+  <div>
+    <h2>Write to me about smart manufacturing research</h2>
+    <p>I'd like to hear from faculty and research groups working on smart manufacturing, MES, industrial data quality or maturity models, and from anyone who would like to read the DMAF-MFG paper.</p>
+  </div>
+  <dl class="ctab">
+    <dt>Email</dt><dd><a href="mailto:namanjain0731@gmail.com">namanjain0731@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/naman-jain-22aa45214">linkedin.com/in/naman-jain-22aa45214</a></dd>
+    <dt>Based in</dt><dd>India</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer class="foot"><div class="tbk">
+  <div><span>Drawn by</span><b>Naman Jain</b></div>
+  <div><span>Title</span><b>Academic portfolio</b></div>
+  <div><span>Revised</span><b>December 2026</b></div>
+  <div><span>Sheet</span><a href="#top">Back to top</a></div>
+</div></footer>
+
+<script>
+{
+const T0=360,T1=840,BRK=[600,630],PLAN=(T1-T0)-(BRK[1]-BRK[0]),SEED=2881;
+const OPS=[["Op 10","Turning"],["Op 20","Milling"],["Op 30","Inspection"],["Op 40","Packing"]];
+const GAPS=[[[758,766]],[],[[682,695]],[]];
+const ICONS=[
+ '<path d="M2 18h20M4 18V8h5v10M9 10.5h8.5l2.5 2.5-2.5 2.5H9"/>',
+ '<path d="M10 2h4v5h-4zM8 7h8l-1.5 4h-5zM12 11v2.5M3 18h18M5 18v-3h14v3"/>',
+ '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7.5 10l2 2 3.5-3.5"/>',
+ '<path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/>'];
+const NAMES={paper:"paper log sheet",tablet:"operator tablet",signal:"machine signals"};
+const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rand=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const ov=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(Math.round(m%60)).padStart(2,"0");
+const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+r+" min":""):r+" min"};
+const span=(a,b)=>hm(a)+"–"+hm(b);
+function merge(a){a.sort((x,y)=>x.s-y.s);const o=[];for(const x of a){const l=o[o.length-1];if(l&&x.s<=l.e){l.e=Math.max(l.e,x.e);l.lag=Math.max(l.lag,x.lag);l.src=l.src.concat(x.src)}else o.push(Object.assign({},x,{src:x.src.slice()}))}return o}
+function gen(seed){
+  const r=rand(seed);
+  return OPS.map(()=>{
+    const want=[];
+    if(r()<.8)want.push(18+Math.floor(r()*26));
+    for(let k=2+Math.floor(r()*2);k--;)want.push(5+Math.floor(r()*8));
+    for(let k=6+Math.floor(r()*4);k--;)want.push(1+Math.floor(r()*4));
+    const st=[];
+    for(const d of want){for(let t=0;t<80;t++){const s=T0+4+Math.floor(r()*(T1-T0-8-d)),e=s+d;if(ov(s,e,BRK[0]-2,BRK[1]+2)||st.some(x=>s<x.e+4&&e>x.s-4))continue;st.push({s,e});break}}
+    return st.sort((a,b)=>a.s-b.s);
+  });
+}
+function record(truth,mode){
+  const r=rand(SEED+7);
+  return truth.map((st,i)=>{
+    let out=[],gaps=[];
+    if(mode==="paper"){
+      for(const x of st){const d=x.e-x.s;if(d<15||r()<.12)continue;const s=Math.round(x.s/15)*15,dd=Math.max(15,Math.round(d/15)*15);out.push({s,e:s+dd,lag:T1-x.e,src:[x]})}
+    }else if(mode==="tablet"){
+      for(const x of st){const d=x.e-x.s;if(d<5)continue;const err=Math.round((r()-.5)*4),lag=1+Math.floor(r()*6);out.push({s:x.s+err,e:x.e+err,lag,src:[x]})}
+    }else{
+      gaps=GAPS[i];
+      for(const x of st){let segs=[[x.s,x.e]];for(const g of gaps){segs=segs.flatMap(([a,b])=>{if(b<=g[0]||a>=g[1])return[[a,b]];const o=[];if(a<g[0])o.push([a,g[0]]);if(b>g[1])o.push([g[1],b]);return o})}for(const[a,b]of segs)out.push({s:a,e:b,lag:0,src:[x]})}
+    }
+    return {rec:merge(out),gaps};
+  });
+}
+const truth=gen(SEED);
+const REC={paper:record(truth,"paper"),tablet:record(truth,"tablet"),signal:record(truth,"signal")};
+function metrics(mode){
+  let tS=0,rS=0,gM=0,nT=0,nC=0,cM=0,lags=[],big=0,missN=0,missM=0;
+  truth.forEach((st,i)=>{
+    const R=REC[mode][i];
+    for(const x of st){nT++;const d=x.e-x.s;tS+=d;const own=R.rec.filter(y=>y.src.includes(x)),o=own.reduce((a,y)=>a+ov(x.s,x.e,y.s,y.e),0);if(own.length)nC++;else{missN++;missM+=d;if(d>big)big=d}cM+=Math.min(o,d)}
+    for(const y of R.rec){rS+=y.e-y.s-ov(y.s,y.e,BRK[0],BRK[1]);lags.push(y.lag)}
+    for(const g of R.gaps)gM+=g[1]-g[0];
+  });
+  lags.sort((a,b)=>a-b);
+  return {act:100*(1-tS/(PLAN*4)),rec:100*(1-rS/(PLAN*4-gM)),nT,nC,cap:Math.round(100*cM/tS),lag:lags.length?lags[Math.floor(lags.length/2)]:0,gM,big,missN,missM};
+}
+const MET={paper:metrics("paper"),tablet:metrics("tablet"),signal:metrics("signal")};
+const box=document.getElementById("shift"),svg=box.querySelector("svg"),tip=document.getElementById("tip");
+let mode="paper",segs=[],first=true,lastW=0;
+function draw(){
+  const W=box.clientWidth;if(!W)return;
+  const narrow=W<560,mid=!narrow&&W<900,L=narrow?50:mid?132:176,R=2,TOP=24,LH=narrow?15:19,IN=3,GB=narrow?12:14,BLK=LH*2+IN,H=TOP+4*BLK+3*GB+4;
+  box.style.height=H+"px";
+  const X=t=>L+(t-T0)/(T1-T0)*(W-L-R),FW=X(T1)-X(T0);
+  segs=[];
+  let s='<defs><pattern id="f1-hb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="1.6" height="5" fill="#AEBBCC"/></pattern><pattern id="f1-hn" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><rect width="1.4" height="4" fill="#0F2747"/></pattern><clipPath id="f1-clip"><rect id="f1-wr" x="0" y="0" width="'+(first&&!RM?L:W)+'" height="'+H+'"/></clipPath></defs>';
+  const hs=(W-L-R)/8>=64?1:2;
+  for(let h=6;h<=14;h++){const x=X(h*60);s+='<line class="gl" x1="'+x+'" x2="'+x+'" y1="'+(TOP-5)+'" y2="'+H+'"/>';if(h%hs===0)s+='<text x="'+x+'" y="13" text-anchor="'+(h===6?"start":h===14?"end":"middle")+'">'+String(h).padStart(2,"0")+':00</text>'}
+  if(!narrow){const yA=TOP+BLK/2+14,yB=TOP+3*(BLK+GB)+BLK/2-14;s+='<line class="route" x1="14" x2="14" y1="'+yA+'" y2="'+yB+'"/>';for(let i=0;i<3;i++){const y=TOP+i*(BLK+GB)+BLK+GB/2+2;s+='<path class="arw" d="M10 '+(y-3)+'h8l-4 5z"/>'}}
+  const brk=y=>{const x0=X(BRK[0]);segs.push({x0,x1:X(BRK[1]),y0:y,y1:y+LH,k:"b"});return '<rect x="'+x0+'" y="'+y+'" width="'+(X(BRK[1])-x0)+'" height="'+LH+'" fill="url(#f1-hb)"/>'};
+  let fl="",rc="";
+  OPS.forEach(([op,name],i)=>{
+    const y=TOP+i*(BLK+GB),y2=y+LH+IN,R2=REC[mode][i];
+    if(narrow){fl+='<text class="op" x="0" y="'+(y+LH+2)+'">'+op+'</text>'}
+    else{fl+='<g class="ico" transform="translate(2 '+(y+BLK/2-12)+')">'+ICONS[i]+'</g><text class="op" x="34" y="'+(y+LH-5)+'">'+op+'</text>'+(mid?'':'<text x="34" y="'+(y2+LH-5)+'">'+name+'</text>')+'<text x="'+(L-10)+'" y="'+(y+LH-5)+'" text-anchor="end">Floor</text><text x="'+(L-10)+'" y="'+(y2+LH-5)+'" text-anchor="end">Record</text>'}
+    fl+='<rect class="run" x="'+X(T0)+'" y="'+y+'" width="'+FW+'" height="'+LH+'"/>'+brk(y);
+    for(const t of truth[i]){const x0=X(t.s),w=Math.max(1.6,X(t.e)-x0);fl+='<rect class="stop" x="'+x0+'" y="'+y+'" width="'+w+'" height="'+LH+'"/>';segs.push({x0,x1:x0+w,y0:y,y1:y+LH,k:"t",i,t})}
+    rc+='<rect class="run" x="'+X(T0)+'" y="'+y2+'" width="'+FW+'" height="'+LH+'"/>'+brk(y2);
+    for(const g of R2.gaps){const x0=X(g[0]),w=X(g[1])-x0;rc+='<rect x="'+x0+'" y="'+y2+'" width="'+w+'" height="'+LH+'" fill="url(#f1-hn)"/>';segs.push({x0,x1:x0+w,y0:y2,y1:y2+LH,k:"g",i,a:g[0],b:g[1]})}
+    for(const r of R2.rec){const x0=X(r.s),w=Math.max(1.6,X(r.e)-x0);rc+='<rect class="stop" x="'+x0+'" y="'+y2+'" width="'+w+'" height="'+LH+'"/>';segs.push({x0,x1:x0+w,y0:y2,y1:y2+LH,k:"r",i,r})}
+    for(const t of truth[i]){if(R2.rec.some(r=>ov(t.s,t.e,r.s,r.e)>0))continue;const x0=X(t.s),w=Math.max(3,X(t.e)-x0);rc+='<rect class="miss" x="'+(x0+.75)+'" y="'+(y2+.75)+'" width="'+(w-1.5)+'" height="'+(LH-1.5)+'"/>';segs.push({x0,x1:x0+w,y0:y2,y1:y2+LH,k:"m",i,t})}
+  });
+  s+=fl+'<g class="recg'+(first||RM?"":" fade")+'" clip-path="url(#f1-clip)">'+rc+'</g>';
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.innerHTML=s;
+  if(first&&!RM){
+    const wr=svg.querySelector("#f1-wr"),t0=performance.now();
+    const step=n=>{const p=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-p,3);wr.setAttribute("width",L+(W-L)*e);if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);setTimeout(()=>wr.setAttribute("width",W),1700);
+  }else{const g=svg.querySelector(".recg");requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove("fade")))}
+  first=false;
+}
+function info(g){
+  if(g.k==="b")return "<b>Planned break</b>10:00–10:30, left out of availability";
+  const lbl=OPS[g.i][0]+" "+OPS[g.i][1];
+  if(g.k==="t"){const all=REC[mode][g.i].rec.filter(y=>ov(g.t.s,g.t.e,y.s,y.e)>0),own=all.filter(y=>y.src.includes(g.t));return "<b>"+lbl+", on the floor</b>Stopped "+span(g.t.s,g.t.e)+" ("+dur(g.t.e-g.t.s)+")<br>"+(own.length?"On the record as "+own.map(y=>span(y.s,y.e)).join(", "):all.length?'<span class="miss">Not logged; only inside a rounded entry</span>':'<span class="miss">Not on the record</span>')}
+  if(g.k==="r"){const r=g.r,how={paper:"Written on the log sheet at the end of the shift",tablet:"Entered on the tablet at "+hm(r.e+r.lag),signal:"Logged by the machine signal as it happened"}[mode];return "<b>"+lbl+", "+NAMES[mode]+"</b>Stop recorded "+span(r.s,r.e)+" ("+dur(r.e-r.s)+")<br>"+how}
+  if(g.k==="m")return "<b>"+lbl+", missed</b>Stopped "+span(g.t.s,g.t.e)+" ("+dur(g.t.e-g.t.s)+'), <span class="miss">but the record shows it running</span>';
+  if(g.k==="g")return "<b>"+lbl+", no signal</b>"+span(g.a,g.b)+" ("+dur(g.b-g.a)+"): state unknown, flagged rather than filled";
+  return "";
+}
+function pointer(e){
+  const b=box.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  let hit=null;
+  for(const g of segs){if(y>=g.y0-1&&y<=g.y1+1&&x>=g.x0-3&&x<=g.x1+3){if(!hit||hit.k==="b"||(g.k!=="b"&&Math.abs(x-(g.x0+g.x1)/2)<Math.abs(x-(hit.x0+hit.x1)/2)))hit=g}}
+  if(!hit){tip.classList.remove("on");return}
+  tip.innerHTML=info(hit);
+  const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let left=Math.min(Math.max(0,x+14),b.width-tw),top=y+18;
+  if(top+th>b.height+40)top=Math.max(0,y-th-12);
+  tip.style.transform="translate("+left+"px,"+top+"px)";
+  tip.classList.add("on");
+}
+box.addEventListener("pointermove",pointer);
+box.addEventListener("pointerdown",pointer);
+box.addEventListener("pointerleave",()=>tip.classList.remove("on"));
+const $=id=>document.getElementById(id);
+const f1=n=>n.toFixed(1);
+function readout(){
+  const m=MET[mode],diff=m.rec-m.act;
+  $("r-gap").textContent=(Math.abs(diff)<.05?"0.0":f1(diff))+" pts";
+  $("r-gapbox").classList.toggle("ok",diff<2);
+  $("r-rec").textContent=f1(m.rec)+"%";$("r-act").textContent=f1(m.act)+"%";
+  $("b-rec").style.width=f1(m.rec)+"%";$("b-act").style.width=f1(m.act)+"%";
+  $("r-stops").textContent=m.nC+" of "+m.nT;
+  $("r-cap").textContent=m.cap+"%";
+  $("r-lag").textContent=mode==="signal"?"under 1 s":dur(m.lag);
+  const t={
+    paper:"The log sheet puts availability at "+f1(m.rec)+"%; the stations managed "+f1(m.act)+"%. Only "+m.nC+" of "+m.nT+" stops reached the sheet, written up hours later"+(m.big>=15?", and a "+m.big+"-minute breakdown never did.":"."),
+    tablet:"Operators log stops within minutes, which brings the record to "+f1(m.rec)+"% against "+f1(m.act)+"% actual. Stops under five minutes still go unlogged: "+m.missN+" of them, "+m.missM+" minutes in all.",
+    signal:"Machine signals record "+m.nC+" of "+m.nT+" stops to the minute, so the record ("+f1(m.rec)+"%) lands close to the floor ("+f1(m.act)+"%). What remains is "+m.gM+" minutes with no signal, which a good record flags rather than fills."
+  }[mode];
+  $("r-find").textContent=t;
+  $("led-cap").textContent="Every stop in the shift, and what the "+NAMES[mode]+" kept";
+  ledger();
+}
+function ledger(){
+  const rows=[];
+  truth.forEach((st,i)=>st.forEach(t=>rows.push({i,t})));
+  rows.sort((a,b)=>a.t.s-b.t.s);
+  const R=REC[mode];
+  $("led-body").innerHTML=rows.map(({i,t})=>{
+    const d=t.e-t.s,all=R[i].rec.filter(y=>ov(t.s,t.e,y.s,y.e)>0),rec=all.filter(y=>y.src.includes(t)),inGap=R[i].gaps.some(g=>ov(t.s,t.e,g[0],g[1])>0);
+    let on,chk,c;
+    if(!rec.length&&all.length){on=all.map(y=>span(y.s,y.e)).join(", ");c="bad";chk="Not logged; hidden inside a rounded entry"}
+    else if(!rec.length){on="Not recorded";c="bad";chk=mode==="signal"&&inGap?"Missing: no signal":mode==="tablet"&&d<5?"Missing: under 5 min":mode==="paper"&&d<15?"Missing: under 15 min":"Missing"}
+    else{on=rec.map(y=>span(y.s,y.e)).join(", ");
+      if(mode==="paper"){c="bad";chk="Rounded to 15 min; written "+dur(T1-t.e)+" later"}
+      else if(mode==="tablet"){const y=rec[0];c=y.s===t.s?"good":"";chk="Entered after "+dur(y.lag)+(y.s===t.s?"":", start off by "+Math.abs(y.s-t.s)+" min")}
+      else{c=inGap?"bad":"good";chk=inGap?"Partly in a no-signal window":"Exact"}}
+    return '<tr><td data-l="Station">'+OPS[i][0]+'</td><td data-l="Actual stop">'+span(t.s,t.e)+'</td><td data-l="Length">'+dur(d)+'</td><td data-l="On record">'+on+'</td><td data-l="Check" class="'+c+'">'+chk+'</td></tr>';
+  }).join("");
+}
+document.querySelectorAll('input[name="mode"]').forEach(inp=>inp.addEventListener("change",()=>{
+  if(!inp.checked)return;
+  mode=inp.value;
+  document.querySelectorAll(".mode").forEach(l=>l.classList.toggle("on",l.contains(inp)));
+  draw();readout();
+}));
+const lb=$("ledbtn"),lg=$("ledger");
+lb.addEventListener("click",()=>{const open=lg.hidden;lg.hidden=!open;lb.setAttribute("aria-expanded",String(open));lb.textContent=open?"Hide the event ledger":"Show the event ledger"});
+const ro=new ResizeObserver(()=>{const w=box.clientWidth;if(w!==lastW){lastW=w;tip.classList.remove("on");draw()}});
+ro.observe(box);
+readout();
+const k=$("kpis");
+if(k){let h="";for(let i=0;i<647;i++)h+=i<199?'<i class="p"></i>':"<i></i>";k.innerHTML=h}
+}
+</script>
+</body>
+</html>
